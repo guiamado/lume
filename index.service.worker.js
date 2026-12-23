@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798029113|16441870';
+const CACHE_VERSION = '1798029606|14806100';
 /** @type {string} */
 const CACHE_PREFIX = 'Lume-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -17,7 +17,7 @@ const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 const CACHED_FILES = ["index.html","motor-9224abaf77.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","motor-9224abaf77.audio.worklet.js","motor-9224abaf77.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-371ef84b65.pck"];
+const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-7f8f384020.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
