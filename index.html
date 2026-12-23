@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lume"><style>html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0;background:#171429}canvas{touch-action:none}</style>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lume"><style>html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0;background:#171429}canvas{touch-action:none}</style><style>#capa{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 46%,#4a3568,#171429 62%);color:#ffe6c2;font:600 17px system-ui,sans-serif;letter-spacing:.02em;transition:opacity .5s}#capa i{width:46px;height:46px;border-radius:50% 50% 50% 6px;rotate:135deg;background:linear-gradient(225deg,#ff7a2e,#ffd98a);box-shadow:0 0 60px 12px #ff8a3d88;animation:chama 1.3s ease-in-out infinite alternate;will-change:transform}#capa b{font-size:34px;letter-spacing:.14em;color:#fff4de}@keyframes chama{from{transform:scale(.86)}to{transform:scale(1.1)}}@media(prefers-reduced-motion:reduce){#capa i{animation:none}}</style><script>addEventListener('DOMContentLoaded',()=>{const c=document.createElement('div');c.id='capa';c.setAttribute('role','status');c.innerHTML='<i></i><b>LUME</b><span>Acendendo o Farol…</span>';document.body.append(c);const s=c.querySelector('span');setTimeout(()=>{s.textContent='A primeira vez demora mais. As próximas são rápidas.'},9000);window.lumePronto=()=>{c.style.opacity=0;c.style.pointerEvents='none';setTimeout(()=>c.remove(),600)}});</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -112,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":71556,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3270688,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

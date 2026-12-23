@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797976908|5847409';
+const CACHE_VERSION = '1797982410|12865493';
 /** @type {string} */
 const CACHE_PREFIX = 'Lume-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
