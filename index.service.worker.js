@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797982410|12865493';
+const CACHE_VERSION = '1797997352|10718024';
 /** @type {string} */
 const CACHE_PREFIX = 'Lume-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -14,21 +14,26 @@ const OFFLINE_URL = 'index.offline.html';
 const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 // Files that will be cached on load.
 /** @type {string[]} */
-const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js"];
+const CACHED_FILES = ["index.html","motor-9224abaf77.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","motor-9224abaf77.audio.worklet.js","motor-9224abaf77.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["index.wasm","index.pck"];
+const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-e7a28f1207.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
-	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)));
+	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.
-			return Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+			const antigas = keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME);
+			return Promise.all(antigas.map((key) => caches.delete(key))).then(() => self.clients.claim()).then(() => {
+				// Só quem abriu por "index.html" (ícone antigo) está na versão guardada e precisa recarregar.
+				// Não esperar a navegação aqui: ela só anda depois da ativação.
+				if (antigas.length) self.clients.matchAll({ type: 'window' }).then((abas) => abas.filter((a) => new URL(a.url).pathname.endsWith('/index.html')).forEach((a) => a.navigate(a.url).catch(() => {})));
+			});
 		}
 	).then(function () {
 		// Enable navigation preload if available.
